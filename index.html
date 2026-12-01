@@ -1,0 +1,144 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Project: Becoming</title><meta name="theme-color" content="#8a9a7b"><link rel="manifest" href="manifest.json"><link rel="icon" href="icon.svg">
+<style>
+:root{--bg:#f4eee0;--card:#fbf8f0;--sage:#8a9a7b;--sd:#5c6f50;--beige:#e8dcc4;--brown:#7a5c43;--ink:#3a3128;--mut:#8b7f70;--ln:#e0d4bb}
+@media(prefers-color-scheme:dark){:root{--bg:#25231e;--card:#2f2c25;--sage:#8fa07f;--sd:#a9bd98;--beige:#3a362c;--brown:#c9a888;--ink:#ece4d3;--mut:#a39a89;--ln:#443f33}}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Iowan Old Style",Palatino,"Palatino Linotype",Georgia,serif;padding-bottom:calc(72px + env(safe-area-inset-bottom))}
+header{display:flex;justify-content:space-between;align-items:center;padding:calc(14px + env(safe-area-inset-top)) 18px 10px;max-width:640px;margin:auto}
+header b{font-size:22px;font-style:italic;color:var(--sd);letter-spacing:.2px}
+main{max-width:640px;margin:auto;padding:0 14px}
+.card{background:var(--card);border:1px solid var(--ln);border-radius:14px;padding:16px;margin:0 0 14px}
+h2{margin:0 0 4px;font-size:26px;font-weight:600;color:var(--brown)}
+h3{margin:0 0 10px;font-size:18px;font-weight:600;color:var(--sd);border-bottom:1px dashed var(--ln);padding-bottom:6px}
+.mut{color:var(--mut);font-size:14px}
+.row{display:flex;align-items:center;gap:10px;padding:7px 0;border-bottom:1px solid var(--ln)}
+.row:last-of-type{border:0}.row span{flex:1;min-width:0;word-break:break-word}
+.dn{text-decoration:line-through;color:var(--mut)}
+input[type=checkbox]{appearance:none;width:24px;height:24px;border:2px solid var(--sage);border-radius:50%;flex:none;margin:0;display:grid;place-content:center}
+input[type=checkbox]:checked{background:var(--sage)}input[type=checkbox]:checked::after{content:"✓";color:var(--card);font-size:14px}
+button{font:inherit;cursor:pointer;color:var(--ink)}
+.ic{background:none;border:0;color:var(--mut);font-size:18px;padding:4px 8px;min-width:36px;min-height:36px}
+.add,.btn{background:var(--beige);border:1px solid var(--ln);border-radius:20px;padding:8px 16px;margin-top:8px;font-size:15px}
+.btn.p{background:var(--sage);color:#fff;border-color:var(--sage)}
+input,select,textarea{font:inherit;width:100%;background:var(--bg);color:var(--ink);border:1px solid var(--ln);border-radius:10px;padding:10px;margin:4px 0 10px}
+textarea{min-height:84px;resize:vertical}label{font-size:14px;color:var(--brown)}
+.pb{height:10px;background:var(--beige);border-radius:6px;overflow:hidden;margin:10px 0 6px}.pb i{display:block;height:100%;background:var(--sage);border-radius:6px;transition:width .4s}
+.quote{font-style:italic;font-size:18px;color:var(--brown);border-left:3px solid var(--sage);padding-left:12px}
+.dots{display:grid;grid-template-columns:repeat(15,1fr);gap:5px;margin-top:10px}.dots i{aspect-ratio:1;border-radius:50%;border:1.5px solid var(--ln)}
+.dots .a{background:var(--sage);border-color:var(--sage)}.dots .n{border-color:var(--brown)}.dots .p{background:var(--beige)}
+.cg{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}.cg em{font-size:12px;color:var(--mut);font-style:normal}
+.cd{aspect-ratio:1;border-radius:50%;border:1.5px solid transparent;background:none;font-size:14px;padding:0}
+.l1{background:var(--beige)}.l2{background:#b9c4ac}.l3{background:var(--sage);color:#fff}.cd.today{border-color:var(--brown)}.cd.sel{outline:2px solid var(--sd)}
+.ch{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.bars{display:flex;gap:4px;align-items:flex-end;height:100px;margin:6px 0 20px}.b{flex:1;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center}
+.b i{width:100%;background:var(--sage);border-radius:4px 4px 0 0;min-height:2px}.b small{font-size:11px;color:var(--mut)}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 12px}.chips button{background:var(--bg);border:1px solid var(--ln);border-radius:20px;padding:6px 12px;font-size:20px}
+.chips button.on{background:var(--sage);border-color:var(--sage);color:#fff}
+.tag{font-size:12px;background:var(--beige);color:var(--brown);border-radius:10px;padding:2px 8px}
+#nav{position:fixed;bottom:0;left:0;right:0;display:flex;background:var(--card);border-top:1px solid var(--ln);padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
+#nav button{flex:1;min-width:0;background:none;border:0;font-size:10px;color:var(--mut);display:flex;flex-direction:column;align-items:center;gap:1px;padding:4px 0;border-radius:10px}
+#nav button span{font-size:19px}#nav .on{color:var(--sd);background:var(--beige)}
+:focus-visible{outline:2px solid var(--sd);outline-offset:2px}
+</style></head><body>
+<header><b>Project: Becoming</b><button class="ic" onclick="go('set')" aria-label="Settings">⚙️</button></header>
+<main id="main"></main><nav id="nav"></nav>
+<script>
+const K='becoming-v1',$=s=>document.querySelector(s),uid=()=>Math.random().toString(36).slice(2,8);
+const iso=d=>{d=d||new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const P=s=>new Date(s+'T00:00:00'),add=(s,n)=>{const x=P(s);x.setDate(x.getDate()+n);return iso(x)},diff=(a,b)=>Math.round((P(b)-P(a))/864e5);
+const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const mk=a=>a.map(t=>({id:uid(),t})),M=['😞','😕','😐','🙂','😊'];
+const T={daily:"Today's gentle tasks",fitplan:'Beginner workouts',skills:'Practical skills',money:'Money management',resp:'Responsibilities',wins:'Small achievements',cv:'CV progress',legal:'Legal skills',intern:'Internships',explore:'Career exploration',learn:'Learning',g1:'Month 1: Foundations',g2:'Month 2: Momentum',g3:'Month 3: Becoming'};
+const Q=["Small steps, taken softly, still go somewhere.","You are allowed to begin again, as many times as you need.","Rest is part of the work, not a break from it.","Be as kind to yourself as you would be to a friend.","Progress is quiet. Trust it.","One page, one walk, one small thing. That is enough for today.","You are not behind. You are on your own path.","Slow growth is still growth.","Today's effort is allowed to be small.","You are building a life, one ordinary day at a time.","Missed a day? The page is still open.","Courage is often just showing up tired and trying anyway.","Begin where you are, with what you have, gently.","Your future self is quietly grateful for today.","Let it be simple. Let it be steady.","You don't have to do it all today. Just the next kind thing.","Every tidy corner and finished chapter is a small act of hope.","Growing looks a lot like ordinary days.","You have survived every hard day so far. That counts.","Be patient with the seed. It is working in the dark."];
+function def(){return{start:iso(),daily:mk(['Study for one hour','Walk or stretch for 15 minutes','One small independence task','Write in my journal','Tidy my space']),done:{},
+subjects:[{id:uid(),n:'Subject one (rename me)',ar:false,topics:mk(['First topic','Second topic'])},{id:uid(),n:'Arrear subject (rename me)',ar:true,topics:mk(['First topic'])}],
+sessions:[],wlog:[],journal:{},reviews:{},
+lists:{fitplan:mk(['10-minute gentle walk','5-minute stretching','Bodyweight squats x10']),skills:mk(['Cook a simple meal','Do my own laundry','Plan my week']),money:mk(['Note down my expenses','Set a monthly budget']),resp:mk(['Keep my room tidy','Manage my own appointments']),wins:[],cv:mk(['Gather my details','Draft the first version','Ask someone to review it']),legal:mk(['Read one case summary','Practise legal drafting']),intern:mk(['List 5 firms or chambers','Send one application']),explore:mk(['Talk to a lawyer or senior','Explore one new area of law']),learn:mk(['One online legal course','Read a legal blog or judgment']),g1:mk(['Settle into a daily routine','Clear one arrear topic','Walk most days','Draft my CV']),g2:mk(['Send an internship application','Learn to budget monthly','Exercise 3 times a week','Revise an arrear subject']),g3:mk(['Apply to 3 internships','Begin an emergency fund','Write a legal sample','Reflect on who I am becoming'])},
+set:{name:'Renuka',rem:false,time:'20:00',last:''}}}
+let S;try{S=JSON.parse(localStorage.getItem(K)||'null')}catch(e){S=null}
+const D=def();S=Object.assign(D,S||{});S.lists=Object.assign(def().lists,S.lists);S.set=Object.assign(def().set,S.set);
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}};
+let V='home',co=0,sel=iso(),jd=iso(),wo=0,swReg=null;
+const NAV=[['home','🌿','Today'],['study','📖','Study'],['fit','🚶‍♀️','Move'],['ind','🏡','Life'],['car','⚖️','Career'],['jr','✍️','Journal'],['goal','🎯','90 Days'],['wk','🔁','Review']];
+const bar=p=>`<div class=pb><i style="width:${p}%"></i></div>`;
+const lastDays=n=>Array.from({length:n},(_,i)=>add(iso(),i-n+1)),wl=d=>P(d).toLocaleDateString(undefined,{weekday:'narrow'});
+const mins=(a,d)=>a.filter(x=>x.d==d).reduce((s,x)=>s+x.m,0);
+const bars=(v,l)=>{const m=Math.max(...v,1);return `<div class=bars>${v.map((x,i)=>`<div class=b title="${x}"><i style="height:${x/m*100}%"></i><small>${l[i]}</small></div>`).join('')}</div>`};
+const quote=()=>Q[Math.floor((new Date()-new Date(new Date().getFullYear(),0,0))/864e5)%Q.length];
+const A=k=>k=='daily'?S.daily:S.lists[k],isD=(k,i)=>k=='daily'?(S.done[iso()]||[]).includes(i.id):!!i.d;
+function active(d){return (S.done[d]||[]).length>0||S.sessions.some(s=>s.d==d)||S.wlog.some(s=>s.d==d)||!!(S.journal[d]&&(S.journal[d].did||S.journal[d].mood!=null||S.journal[d].grat))}
+function lvl(d){const n=(S.done[d]||[]).length,t=S.daily.length;let l=n?(n>=t?3:n*2>=t?2:1):0;return l||(active(d)?1:0)}
+function streak(){let d=iso(),n=0,g=0;if(!active(d))d=add(d,-1);for(let i=0;i<400;i++){if(active(d)){n++;g=0}else if(++g>1)break;d=add(d,-1)}return n}
+function total(){let n=0,t=iso();for(let d=S.start;d<=t&&n<1e4;d=add(d,1))if(active(d))n++;return n}
+function listCard(k,extra){return `<div class=card><h3>${T[k]}</h3>${A(k).map(i=>`<div class=row><input type=checkbox ${isD(k,i)?'checked':''} onchange="tg('${k}','${i.id}')" aria-label="done"><span class="${isD(k,i)?'dn':''}">${esc(i.t)}</span><button class=ic onclick="ed('${k}','${i.id}')" aria-label="edit">✎</button><button class=ic onclick="rm('${k}','${i.id}')" aria-label="remove">×</button></div>`).join('')||'<div class=mut>Nothing here yet. Add your first one.</div>'}<button class=add onclick="ad('${k}')">+ Add</button>${extra||''}</div>`}
+function tg(k,id){const t=iso();if(k=='daily'){const a=S.done[t]=S.done[t]||[],x=a.indexOf(id);x<0?a.push(id):a.splice(x,1)}else{const i=A(k).find(x=>x.id==id);i.d=!i.d;i.c=i.d?iso():null}save();render()}
+function ad(k){const t=prompt('Add something');if(t&&t.trim()){A(k).push({id:uid(),t:t.trim()});save();render()}}
+function ed(k,id){const i=A(k).find(x=>x.id==id),t=prompt('Edit',i.t);if(t&&t.trim()){i.t=t.trim();save();render()}}
+function rm(k,id){if(confirm('Remove this?')){const a=A(k);a.splice(a.findIndex(x=>x.id==id),1);save();render()}}
+function calHTML(){const f=new Date();f.setDate(1);f.setMonth(f.getMonth()+co);const y=f.getFullYear(),m=f.getMonth(),n=new Date(y,m+1,0).getDate(),t=iso();let c='';for(let i=0;i<f.getDay();i++)c+='<span></span>';
+for(let i=1;i<=n;i++){const d=iso(new Date(y,m,i));c+=`<button class="cd l${lvl(d)}${d==t?' today':''}${d==sel?' sel':''}" onclick="sel='${d}';render()">${i}</button>`}
+const nm=(S.done[sel]||[]).map(id=>(S.daily.find(x=>x.id==id)||{}).t).filter(Boolean),j=S.journal[sel]||{};
+return `<div class=ch><button class=ic onclick="co--;render()" aria-label="previous month">‹</button><b>${f.toLocaleDateString(undefined,{month:'long',year:'numeric'})}</b><button class=ic onclick="co++;render()" aria-label="next month">›</button></div><div class=cg>${'SMTWTFS'.split('').map(x=>`<em>${x}</em>`).join('')}${c}</div>
+<div class=mut style="margin-top:10px"><b>${P(sel).toLocaleDateString(undefined,{day:'numeric',month:'short'})}:</b> ${nm.length} tasks${j.mood!=null?', mood '+M[j.mood]:''}${mins(S.sessions,sel)?', studied '+mins(S.sessions,sel)+' min':''}${mins(S.wlog,sel)?', moved '+mins(S.wlog,sel)+' min':''}${nm.length?'<br>'+nm.map(esc).join(', '):''}</div>`}
+const VIEWS={
+home(){const t=iso(),ids=S.daily.map(x=>x.id),n=(S.done[t]||[]).filter(i=>ids.includes(i)).length,tot=ids.length,p=tot?Math.round(n/tot*100):0,day=Math.min(90,Math.max(1,diff(S.start,t)+1)),h=new Date().getHours();
+const msg=p==100?'Everything done today. Rest well. 🌙':p>=50?'Lovely progress. Finish what feels kind.':p>0?'You have begun, and that is the hardest part.':'A small start still counts. Pick just one.';
+let dots='';for(let i=0;i<90;i++){const d=add(S.start,i);dots+=`<i class="${d>t?'p':active(d)?'a':''} ${d==t?'n':''}" title="Day ${i+1}"></i>`}
+return `<div class=card><div class=mut>${new Date().toLocaleDateString(undefined,{weekday:'long',day:'numeric',month:'long',year:'numeric'})}</div><h2>Good ${h<12?'morning':h<17?'afternoon':'evening'}, ${esc(S.set.name)}</h2>${bar(p)}<div class=mut>${n} of ${tot} tasks done (${p}%). ${msg}</div><div class=dots>${dots}</div><div class=mut style="margin-top:8px">Day ${day} of 90. A filled dot is a day you showed up.</div></div>
+<div class=card><div class=quote>${quote()}</div></div>${listCard('daily')}
+<div class=card><h3>Your rhythm</h3><div style="font-size:22px;color:var(--sd)">${streak()} day rhythm</div><div class=mut>${total()} days showed up in total. Your rhythm forgives a single missed day, and missed days never reset your total.</div></div>
+<div class=card><h3>Calendar</h3>${calHTML()}</div>
+<div class=card><h3>Progress charts</h3><div class=mut>Tasks done, last 14 days (%)</div>${bars(lastDays(14).map(d=>S.daily.length?Math.round(Math.min(1,(S.done[d]||[]).length/S.daily.length)*100):0),lastDays(14).map(wl))}<div class=mut>Study minutes, last 7 days</div>${bars(lastDays(7).map(d=>mins(S.sessions,d)),lastDays(7).map(wl))}<div class=mut>Movement minutes, last 7 days</div>${bars(lastDays(7).map(d=>mins(S.wlog,d)),lastDays(7).map(wl))}</div>`},
+study(){const tp=S.subjects.flatMap(s=>s.topics),dn=tp.filter(t=>t.d).length,p=tp.length?Math.round(dn/tp.length*100):0,wk=lastDays(7).reduce((a,d)=>a+mins(S.sessions,d),0),t=iso();
+const arr=S.subjects.filter(s=>s.ar),at=arr.flatMap(s=>s.topics),ap=at.length?Math.round(at.filter(x=>x.d).length/at.length*100):0;
+const due=S.subjects.flatMap(s=>s.topics.filter(x=>x.d&&(!x.rv||diff(x.rv,t)>=7)).map(x=>[s,x])).slice(0,6);
+return `<div class=card><h2>Study</h2><div class=mut>${dn} of ${tp.length} topics completed (${p}%). ${wk} min studied this week.</div>${bar(p)}${arr.length?`<div class=mut>Arrears: ${arr.length} subject${arr.length>1?'s':''}, ${ap}% of their topics done</div>${bar(ap)}`:''}</div>
+${S.subjects.map(s=>{const d=s.topics.filter(x=>x.d).length;return `<div class=card><div class=ch><b style="color:var(--brown)">${esc(s.n)}</b>${s.ar?'<span class=tag>arrear</span>':''}</div>${bar(s.topics.length?Math.round(d/s.topics.length*100):0)}${s.topics.map(x=>`<div class=row><input type=checkbox ${x.d?'checked':''} onchange="sT('${s.id}','${x.id}','d')"><span class="${x.d?'dn':''}">${esc(x.t)}${x.r?` <small class=mut>revised ${x.r}x</small>`:''}</span><button class=ic title="Mark revised today" onclick="sT('${s.id}','${x.id}','r')">↻</button><button class=ic onclick="sT('${s.id}','${x.id}','e')">✎</button><button class=ic onclick="sT('${s.id}','${x.id}','x')">×</button></div>`).join('')}<button class=add onclick="sA('${s.id}')">+ Topic</button> <button class=add onclick="sS('${s.id}','n')">Rename</button> <button class=add onclick="sS('${s.id}','ar')">${s.ar?'Not an arrear':'Mark arrear'}</button> <button class=add onclick="sS('${s.id}','x')">Delete</button></div>`}).join('')}
+<button class=btn onclick="sNew()" style="margin:0 0 14px">+ Add subject</button>
+<div class=card><h3>Revision due</h3>${due.map(([s,x])=>`<div class=row><span>${esc(x.t)} <small class=mut>${esc(s.n)}</small></span><button class=ic onclick="sT('${s.id}','${x.id}','r')">↻</button></div>`).join('')||'<div class=mut>Nothing due. Topics you finish will appear here after a week, ready for a gentle revision.</div>'}</div>
+<div class=card><h3>Log a study session</h3><label>Subject</label><select id=ss>${S.subjects.map(s=>`<option>${esc(s.n)}</option>`).join('')}</select><label>Minutes</label><input id=sm type=number min=1 inputmode=numeric placeholder="e.g. 45"><button class="btn p" onclick="sess()">Save session</button>${S.sessions.slice(-6).reverse().map(x=>`<div class=mut>${x.d}: ${esc(x.s)}, ${x.m} min</div>`).join('')}</div>`},
+fit(){const t=iso(),wk=lastDays(7).reduce((a,d)=>a+mins(S.wlog,d),0);
+return `<div class=card><h2>Move</h2><div class=mut>${mins(S.wlog,t)} min today. ${wk} min this week. Any movement counts.</div>${bars(lastDays(7).map(d=>mins(S.wlog,d)),lastDays(7).map(wl))}</div>
+<div class=card><h3>Log movement</h3><label>What did I do?</label><select id=mt><option>Walk</option><option>Beginner workout</option><option>Stretching</option><option>Yoga</option><option>Dance</option><option>Other</option></select><label>Minutes</label><input id=mm type=number min=1 inputmode=numeric placeholder="e.g. 20"><label>How did it feel? (optional)</label><textarea id=mn style="min-height:56px"></textarea><button class="btn p" onclick="mv()">Add to journal</button></div>
+${listCard('fitplan')}<div class=card><h3>Workout journal</h3>${S.wlog.slice(-10).reverse().map((x,i)=>`<div class=row><span>${x.d}: <b>${esc(x.t)}</b>, ${x.m} min${x.n?`<br><small class=mut>${esc(x.n)}</small>`:''}</span><button class=ic onclick="mvx(${S.wlog.length-1-i})">×</button></div>`).join('')||'<div class=mut>Your first entry will appear here.</div>'}</div>`},
+ind(){return `<div class=card><h2>Independence</h2><div class=mut>${S.lists.wins.length} small achievements so far. Every one counts.</div></div>${['skills','money','resp','wins'].map(k=>listCard(k)).join('')}`},
+car(){return `<div class=card><h2>Career</h2><div class=mut>Slow, steady steps toward the work you want to do.</div></div>${['cv','legal','intern','explore','learn'].map(k=>listCard(k)).join('')}`},
+jr(){const j=S.journal[jd]||{},F=[['did','What did I accomplish today?'],['hard','What was difficult?'],['grat','Gratitude: a few small things'],['next',"Tomorrow's priority"]];
+return `<div class=card><h2>Journal</h2><input type=date value="${jd}" max="${iso()}" onchange="jd=this.value;render()"><label>Mood</label><div class=chips>${M.map((e,i)=>`<button class="${j.mood===i?'on':''}" onclick="sj('mood',${i})">${e}</button>`).join('')}</div><label>Energy (1 low, 5 high)</label><div class=chips>${[1,2,3,4,5].map(i=>`<button class="${j.energy===i?'on':''}" onclick="sj('energy',${i})">${i}</button>`).join('')}</div>${F.map(([k,l])=>`<label>${l}</label><textarea oninput="sj('${k}',this.value,1)">${esc(j[k]||'')}</textarea>`).join('')}<div class=mut>Saved automatically on this device.</div></div>
+<div class=card><h3>Earlier entries</h3>${Object.keys(S.journal).sort().reverse().slice(0,7).map(d=>`<div class=row onclick="jd='${d}';render();scrollTo(0,0)"><span>${d} ${S.journal[d].mood!=null?M[S.journal[d].mood]:''} <small class=mut>${esc((S.journal[d].did||'').slice(0,50))}</small></span></div>`).join('')||'<div class=mut>No entries yet.</div>'}</div>`},
+goal(){const t=iso(),day=diff(S.start,t)+1,all=Object.keys(S.lists).flatMap(k=>S.lists[k].filter(i=>i.d).map(i=>({...i,k}))).sort((a,b)=>(b.c||'').localeCompare(a.c||'')),dt=Object.values(S.done).reduce((a,x)=>a+x.length,0);
+return `<div class=card><h2>90 days</h2><div class=mut>Day ${Math.min(Math.max(day,1),90)} of 90, started ${S.start}.</div>${bar(Math.round(Math.min(Math.max(day,0),90)/90*100))}</div>
+${['g1','g2','g3'].map(k=>{const L=S.lists[k],p=L.length?Math.round(L.filter(i=>i.d).length/L.length*100):0;return listCard(k,`<div class=mut style="margin-top:8px">${p}% complete</div>${bar(p)}`)}).join('')}
+<div class=card><h3>Accomplishments</h3><div class=mut>${all.length} goals and items done, ${dt} daily tasks completed, ${S.sessions.reduce((a,x)=>a+x.m,0)} study minutes, ${S.wlog.reduce((a,x)=>a+x.m,0)} movement minutes, ${Object.keys(S.journal).length} journal entries.</div>${all.slice(0,15).map(i=>`<div class=row><span>${esc(i.t)} <small class=mut>${i.c||''} · ${T[i.k]}</small></span></div>`).join('')}</div>`},
+wk(){const m=add(mon(iso()),wo*7),r=S.reviews[m]||{},ds=Array.from({length:7},(_,i)=>add(m,i));
+const F=[['a','What went well?'],['b','What was difficult?'],['c','What did I learn?'],['d','What will I change next week?']];
+return `<div class=card><div class=ch><button class=ic onclick="wo--;render()">‹</button><b>Week of ${P(m).toLocaleDateString(undefined,{day:'numeric',month:'short'})}</b><button class=ic onclick="wo++;render()">›</button></div><div class=mut>${ds.filter(active).length} days showed up. ${ds.reduce((a,d)=>a+(S.done[d]||[]).length,0)} tasks, ${ds.reduce((a,d)=>a+mins(S.sessions,d),0)} study min, ${ds.reduce((a,d)=>a+mins(S.wlog,d),0)} movement min.</div></div>
+<div class=card><h2>Weekly review</h2>${F.map(([k,l])=>`<label>${l}</label><textarea oninput="rv('${m}','${k}',this.value)">${esc(r[k]||'')}</textarea>`).join('')}</div>
+<div class=card><h3>Past reviews</h3>${Object.keys(S.reviews).sort().reverse().slice(0,6).map(k=>`<div class=row onclick="wo=diff(mon(iso()),'${k}')/7;render();scrollTo(0,0)"><span>Week of ${k} <small class=mut>${esc((S.reviews[k].a||'').slice(0,50))}</small></span></div>`).join('')||'<div class=mut>Your reviews will collect here.</div>'}</div>`},
+set(){const n='Notification' in window?Notification.permission:'unsupported';
+return `<div class=card><h2>Settings</h2><label>My name</label><input value="${esc(S.set.name)}" oninput="S.set.name=this.value;save()"><label>Day 1 of my 90 days</label><input type=date value="${S.start}" onchange="S.start=this.value||S.start;save()"></div>
+<div class=card><h3>Daily reminder</h3><div class=mut>Permission: ${n}. Reminders show while the app is open or running in the background.</div><label>Reminder time</label><input type=time value="${S.set.time}" onchange="S.set.time=this.value;S.set.last='';save()"><button class="btn ${S.set.rem?'':'p'}" onclick="remToggle()">${S.set.rem?'Turn reminder off':'Turn reminder on'}</button> <button class=btn onclick="testN()">Send a test</button></div>
+<div class=card><h3>Backup</h3><div class=mut>Your data lives on this device. Save a backup now and then.</div><button class=btn onclick="exp()">Download backup</button> <label class=btn style="display:inline-block">Restore backup<input type=file accept=.json hidden onchange="imp(this.files[0])"></label><br><button class=btn onclick="if(confirm('Erase everything on this device?')){localStorage.removeItem(K);location.reload()}">Erase all data</button></div>
+<button class="btn p" onclick="go('home')">Back to today</button>`}};
+const mon=s=>add(s,-((P(s).getDay()+6)%7)),sb=id=>S.subjects.find(s=>s.id==id);
+function sT(sid,tid,a){const s=sb(sid),t=s.topics.find(x=>x.id==tid);if(a=='d')t.d=!t.d;if(a=='r'){t.r=(t.r||0)+1;t.rv=iso();t.d=true}if(a=='e'){const n=prompt('Edit topic',t.t);if(n&&n.trim())t.t=n.trim()}if(a=='x'){if(!confirm('Remove this topic?'))return;s.topics.splice(s.topics.indexOf(t),1)}save();render()}
+function sA(sid){const t=prompt('New topic');if(t&&t.trim()){sb(sid).topics.push({id:uid(),t:t.trim()});save();render()}}
+function sS(sid,a){const s=sb(sid);if(a=='ar')s.ar=!s.ar;if(a=='n'){const n=prompt('Subject name',s.n);if(n&&n.trim())s.n=n.trim()}if(a=='x'){if(!confirm('Remove this subject and its topics?'))return;S.subjects.splice(S.subjects.indexOf(s),1)}save();render()}
+function sNew(){const n=prompt('Subject name');if(n&&n.trim()){S.subjects.push({id:uid(),n:n.trim(),ar:confirm('Is this an arrear subject? OK = yes, Cancel = no'),topics:[]});save();render()}}
+function sess(){const m=+$('#sm').value;if(!m||!$('#ss').value)return;S.sessions.push({d:iso(),s:$('#ss').value,m});save();render()}
+function mv(){const m=+$('#mm').value;if(!m)return;S.wlog.push({d:iso(),t:$('#mt').value,m,n:$('#mn').value.trim()});save();render()}
+function mvx(i){if(confirm('Remove this entry?')){S.wlog.splice(i,1);save();render()}}
+function sj(k,v,q){S.journal[jd]=S.journal[jd]||{};S.journal[jd][k]=v;save();if(!q)render()}
+function rv(m,k,v){S.reviews[m]=S.reviews[m]||{};S.reviews[m][k]=v;save()}
+function exp(){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(S)],{type:'application/json'}));a.download='becoming-backup.json';a.click()}
+function imp(f){if(!f)return;const r=new FileReader();r.onload=()=>{try{S=Object.assign(def(),JSON.parse(r.result));save();render();alert('Backup restored.')}catch(e){alert('That file could not be read.')}};r.readAsText(f)}
+function ping(t,b){const o={body:b,icon:'icon.svg',tag:'becoming'};if(swReg)swReg.showNotification(t,o);else try{new Notification(t,o)}catch(e){}}
+async function remToggle(){if(S.set.rem){S.set.rem=false;save();return render()}if(!('Notification' in window))return alert('This browser does not support notifications.');const p=await Notification.requestPermission();if(p!='granted')return alert('Notifications are blocked. Allow them in your browser or site settings, then try again.');S.set.rem=true;save();render();testN()}
+function testN(){if(!('Notification' in window)||Notification.permission!='granted')return alert('Turn the reminder on first, and allow notifications.');ping('Project: Becoming 🌿',quote())}
+function chk(){if(!S.set.rem||!('Notification' in window)||Notification.permission!='granted')return;const n=new Date(),hm=String(n.getHours()).padStart(2,'0')+':'+String(n.getMinutes()).padStart(2,'0'),t=iso();
+if(hm>=S.set.time&&S.set.last!=t){S.set.last=t;save();if((S.done[t]||[]).length<S.daily.length)ping('Project: Becoming 🌿',quote())}}
+function render(){$('#main').innerHTML=VIEWS[V]();$('#nav').innerHTML=NAV.map(([k,e,l])=>`<button class="${k==V?'on':''}" onclick="go('${k}')"><span>${e}</span>${l}</button>`).join('')}
+function go(v){V=v;render();scrollTo(0,0)}
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').then(r=>swReg=r).catch(()=>{});
+setInterval(chk,30000);document.addEventListener('visibilitychange',chk);render();chk();
+</script></body></html>
