@@ -164,7 +164,7 @@ function testN(){if(!('Notification' in window)||Notification.permission!='grant
 function chk(){if(!S.set.rem||!('Notification' in window)||Notification.permission!='granted')return;const n=new Date(),hm=String(n.getHours()).padStart(2,'0')+':'+String(n.getMinutes()).padStart(2,'0'),t=iso();
 if(hm>=S.set.time&&S.set.last!=t){S.set.last=t;save();if((S.done[t]||[]).length<S.daily.length)ping('Project: Becoming 🌿',quote())}}
 function render(){$('#main').innerHTML=VIEWS[V]();$('#nav').innerHTML=NAV.map(([k,e,l])=>`<button class="${k==V?'on':''}" onclick="go('${k}')"><span>${e}</span>${l}</button>`).join('')}
-function go(v){V=v;render();scrollTo(0,0)}
+function go(v){V=v;render();cloudUI();scrollTo(0,0)}
   const CLOUD_URL='https://rzxpfknduflvtinmtses.supabase.co';
 const CLOUD_KEY='sb_publishable_bKaz642AW8Ygt78tbGUgQw_x0Llj9E_';
 
