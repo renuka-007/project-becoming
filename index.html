@@ -170,7 +170,7 @@ const CLOUD_KEY='sb_publishable_bKaz642AW8Ygt78tbGUgQw_x0Llj9E_';
 
 async function cloudConnect(){
   try{
-    const {createClient}=await import('https://esm.sh/@supabase/supabase-js@2');
+    const {createClient}=await Promise.race([import('https://esm.sh/@supabase/supabase-js@2'),new Promise((_,reject)=>setTimeout(()=>reject(new Error('Supabase library loading timed out after 10 seconds')),10000))]);
     cloudClient=createClient(CLOUD_URL,CLOUD_KEY);
     const {data,error}=await cloudClient.auth.getSession();
     if(error)throw error;
