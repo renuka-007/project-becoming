@@ -43,7 +43,11 @@ textarea{min-height:84px;resize:vertical}label{font-size:14px;color:var(--brown)
 <header><b>Project: Becoming</b><button class="ic" onclick="go('set')" aria-label="Settings">⚙️</button></header>
 <main id="main"></main><nav id="nav"></nav>
 <script>
-const K='becoming-v1',$=s=>document.querySelector(s),uid=()=>Math.random().toString(36).slice(2,8);
+const K='becoming-v1',$=s=>document.querySelector(s),uid=()=>Math.random().toString(36).slice(2,8):let cloudClient=null;
+let cloudUser=null;
+let cloudReady=false;
+let cloudTimer=null;
+let cloudStatus='Connecting to account service…';
 const iso=d=>{d=d||new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
 const P=s=>new Date(s+'T00:00:00'),add=(s,n)=>{const x=P(s);x.setDate(x.getDate()+n);return iso(x)},diff=(a,b)=>Math.round((P(b)-P(a))/864e5);
 const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -119,6 +123,28 @@ set(){const n='Notification' in window?Notification.permission:'unsupported';
 return `<div class=card><h2>Settings</h2><label>My name</label><input value="${esc(S.set.name)}" oninput="S.set.name=this.value;save()"><label>Day 1 of my 90 days</label><input type=date value="${S.start}" onchange="S.start=this.value||S.start;save()"></div>
 <div class=card><h3>Daily reminder</h3><div class=mut>Permission: ${n}. Reminders show while the app is open or running in the background.</div><label>Reminder time</label><input type=time value="${S.set.time}" onchange="S.set.time=this.value;S.set.last='';save()"><button class="btn ${S.set.rem?'':'p'}" onclick="remToggle()">${S.set.rem?'Turn reminder off':'Turn reminder on'}</button> <button class=btn onclick="testN()">Send a test</button></div>
 <div class=card><h3>Backup</h3><div class=mut>Your data lives on this device. Save a backup now and then.</div><button class=btn onclick="exp()">Download backup</button> <label class=btn style="display:inline-block">Restore backup<input type=file accept=.json hidden onchange="imp(this.files[0])"></label><br><button class=btn onclick="if(confirm('Erase everything on this device?')){localStorage.removeItem(K);location.reload()}">Erase all data</button></div>
+<div class=card>
+<h3>Account & cloud backup</h3>
+<div class=mut id=cloudStatus>Checking account connection…</div>
+
+<div id=cloudSignedOut>
+<label>Email</label>
+<input id=cloudEmail type=email placeholder="Your email">
+<label>Password</label>
+<input id=cloudPassword type=password placeholder="Your password">
+<label>Username (for new accounts)</label>
+<input id=cloudUsername placeholder="Choose a username">
+<button class="btn p" onclick="cloudAuth('signup')">Create account</button>
+<button class=btn onclick="cloudAuth('login')">Log in</button>
+</div>
+
+<div id=cloudSignedIn style="display:none">
+<div id=cloudWho class=mut></div>
+<button class="btn p" onclick="cloudSyncNow()">Sync now</button>
+<button class=btn onclick="cloudLogout()">Log out</button>
+</div>
+<div class=mut>Your journal and personal data stay private to your account.</div>
+</div>
 <button class="btn p" onclick="go('home')">Back to today</button>`}};
 const mon=s=>add(s,-((P(s).getDay()+6)%7)),sb=id=>S.subjects.find(s=>s.id==id);
 function sT(sid,tid,a){const s=sb(sid),t=s.topics.find(x=>x.id==tid);if(a=='d')t.d=!t.d;if(a=='r'){t.r=(t.r||0)+1;t.rv=iso();t.d=true}if(a=='e'){const n=prompt('Edit topic',t.t);if(n&&n.trim())t.t=n.trim()}if(a=='x'){if(!confirm('Remove this topic?'))return;s.topics.splice(s.topics.indexOf(t),1)}save();render()}
@@ -139,6 +165,132 @@ function chk(){if(!S.set.rem||!('Notification' in window)||Notification.permissi
 if(hm>=S.set.time&&S.set.last!=t){S.set.last=t;save();if((S.done[t]||[]).length<S.daily.length)ping('Project: Becoming 🌿',quote())}}
 function render(){$('#main').innerHTML=VIEWS[V]();$('#nav').innerHTML=NAV.map(([k,e,l])=>`<button class="${k==V?'on':''}" onclick="go('${k}')"><span>${e}</span>${l}</button>`).join('')}
 function go(v){V=v;render();scrollTo(0,0)}
+  const CLOUD_URL='https://rzxpfknduflvtinmtses.supabase.co';
+const CLOUD_KEY='sb_publishable_bKaz642AW8Ygt78tbGUgQw_x0Llj9E_';
+
+async function cloudConnect(){
+  try{
+    const {createClient}=await import('https://esm.sh/@supabase/supabase-js@2');
+    cloudClient=createClient(CLOUD_URL,CLOUD_KEY);
+    const {data,error}=await cloudClient.auth.getSession();
+    if(error)throw error;
+    cloudUser=data.session?.user||null;
+    cloudStatus=cloudUser?'Account connected':'Not logged in';
+    cloudUI();
+  }catch(e){
+    cloudStatus='Connection failed: '+e.message;
+    console.error('Becoming cloud:',e);
+  }
+}
+cloudConnect();
+  function cloudUI(){
+  const a=$('#cloudStatus'),b=$('#cloudSignedOut'),c=$('#cloudSignedIn'),w=$('#cloudWho');
+  if(a)a.textContent=cloudStatus;
+  if(b)b.style.display=cloudUser?'none':'block';
+  if(c)c.style.display=cloudUser?'block':'none';
+  if(w&&cloudUser)w.textContent='Logged in as '+cloudUser.email;
+}
+
+async function cloudAuth(mode){
+  if(!cloudClient)return alert('Cloud connection is not ready. Please wait and try again.');
+  const email=$('#cloudEmail').value.trim();
+  const password=$('#cloudPassword').value;
+  const username=$('#cloudUsername').value.trim();
+
+  if(!email||!password)return alert('Enter your email and password.');
+  if(mode==='signup'&&password.length<6)return alert('Password must have at least 6 characters.');
+
+  cloudStatus='Please wait…';cloudUI();
+
+  try{
+    let result;
+    if(mode==='signup'){
+      result=await cloudClient.auth.signUp({
+        email,password,
+        options:{data:{username}}
+      });
+    }else{
+      result=await cloudClient.auth.signInWithPassword({email,password});
+    }
+    if(result.error)throw result.error;
+
+    cloudUser=result.data.user||null;
+
+    if(!result.data.session){
+      cloudStatus='Account created. Check your email to confirm it, then log in.';
+    }else{
+      cloudStatus='Logged in successfully. Your device data has not been synced yet.';
+    }
+    cloudUI();
+  }catch(e){
+    cloudStatus='Account error: '+e.message;
+    cloudUI();
+  }
+}
+
+async function cloudSyncNow(){
+  if(!cloudUser||!cloudClient)return alert('Please log in first.');
+
+  cloudStatus='Checking your cloud backup…';cloudUI();
+
+  try{
+    const {data:remote,error}=await cloudClient
+      .from('user_data')
+      .select('data')
+      .eq('user_id',cloudUser.id)
+      .maybeSingle();
+
+    if(error)throw error;
+
+    const isAppData=d=>d&&Array.isArray(d.daily)&&Array.isArray(d.subjects)&&d.lists;
+
+    if(remote&&isAppData(remote.data)){
+      const restore=confirm('A Becoming backup already exists in your account.\\n\\nOK = Restore cloud data to this device.\\nCancel = Upload this device data to the cloud instead.');
+      if(restore){
+        localStorage.setItem('becoming-before-cloud-'+cloudUser.id,JSON.stringify(S));
+        S=Object.assign(def(),remote.data);
+        S.lists=Object.assign(def().lists,S.lists||{});
+        S.set=Object.assign(def().set,S.set||{});
+        save();
+        cloudStatus='Cloud backup restored to this device.';
+        render();
+        cloudUI();
+        return;
+      }
+    }else if(remote){
+      localStorage.setItem('becoming-old-cloud-'+cloudUser.id,JSON.stringify(remote.data));
+      if(!confirm('Your account contains an earlier test note, not a Becoming backup. I saved a local copy of that note. Upload this device’s Becoming data now?'))return;
+    }else{
+      if(!confirm('No cloud backup exists yet. Upload this device’s Becoming data now?'))return;
+    }
+
+    const {error:saveError}=await cloudClient.from('user_data').upsert({
+      user_id:cloudUser.id,
+      data:S,
+      updated_at:new Date().toISOString()
+    });
+    if(saveError)throw saveError;
+
+    cloudStatus='Your Becoming data is backed up to your account.';
+  }catch(e){
+    cloudStatus='Sync failed: '+e.message;
+  }
+  cloudUI();
+}
+
+async function cloudLogout(){
+  if(!cloudClient||!cloudUser)return;
+  if(!confirm('Log out of your Becoming account?'))return;
+  const {error}=await cloudClient.auth.signOut();
+  if(error){
+    cloudStatus='Logout failed: '+error.message;
+  }else{
+    cloudUser=null;
+    cloudStatus='Logged out. Your data remains on this device.';
+  }
+  cloudUI();
+  render();
+  }
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').then(r=>swReg=r).catch(()=>{});
 setInterval(chk,30000);document.addEventListener('visibilitychange',chk);render();chk();
 </script></body></html>
