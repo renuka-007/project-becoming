@@ -179,6 +179,7 @@ async function cloudConnect(){
     cloudUI();
   }catch(e){
     cloudStatus='Connection failed: '+e.message;
+    cloudUI();
     console.error('Becoming cloud:',e);
   }
 }
